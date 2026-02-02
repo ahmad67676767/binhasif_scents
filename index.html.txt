@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Binhasif Scents — Let the Smoke Speak Peace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #0b0b0b;
+      --matte-black: #111111;
+      --gold: #c9a24d;
+      --gold-soft: #e6d3a3;
+      --text-muted: #b8b8b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--black);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      height: 100vh;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("https://images.unsplash.com/photo-1602526217854-7e26d3f14e92?q=80&w=1920") center/cover;
+      opacity: 0.15;
+      animation: slowSmoke 40s linear infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 3s ease;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--gold-soft);
+      letter-spacing: 2px;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about {
+      background: var(--matte-black);
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: 30px auto 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* ---------- PRODUCTS ---------- */
+    .products {
+      background: linear-gradient(to bottom, #000, #0f0f0f);
+    }
+
+    .product-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+
+    .product-card {
+      background: #0e0e0e;
+      border: 1px solid rgba(201, 162, 77, 0.25);
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      transition: all 0.5s ease;
+    }
+
+    .product-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--gold);
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .product-card:hover::after {
+      opacity: 1;
+    }
+
+    .product-card h3 {
+      margin-bottom: 15px;
+    }
+
+    .price {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: var(--gold-soft);
+      letter-spacing: 1px;
+    }
+
+    /* ---------- PHILOSOPHY ---------- */
+    .philosophy {
+      background: var(--matte-black);
+      text-align: center;
+    }
+
+    .philosophy p {
+      max-width: 900px;
+      margin: 30px auto 0;
+      color: var(--text-muted);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 40px 8%;
+      border-top: 1px solid rgba(201,162,77,0.4);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slowSmoke {
+      from { transform: scale(1) translateY(0); }
+      to { transform: scale(1.2) translateY(-50px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Binhasif Scents</h1>
+      <p>Let the smoke speak peace</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <h2>Crafted in Tradition</h2>
+    <p>
+      Binhasif Scents is devoted to incense in its purest form.
+      Natural materials. Traditional methods. No shortcuts.
+      Each blend is created slowly, carefully, and with intention —
+      honoring ancient practices while embracing modern refinement.
+    </p>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products">
+    <h2>Our Collection</h2>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <h3>Sandal Flakes</h3>
+        <div class="price">45,000</div>
+      </div>
+
+      <div class="product-card">
+        <h3>Dhufr</h3>
+        <div class="price">80,000</div>
+      </div>
+
+      <div class="product-card">
+        <h3>Nihla Haut</h3>
+        <div class="price">50,000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <h2>Our Philosophy</h2>
+    <p>
+      Incense is not scent alone — it is memory, prayer, and stillness.
+      Binhasif Scents exists to preserve peace, purity, and tradition.
+      Every smoke trail is a reminder to slow down, cleanse the space,
+      and reconnect with what is sacred.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © Binhasif Scents — All Rights Reserved
+  </footer>
+
+</body>
+</html>
